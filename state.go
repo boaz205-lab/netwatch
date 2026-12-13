@@ -9,16 +9,11 @@ import (
 )
 
 type State struct {
-	Failures int
-	'json:"failures"'
-	OutageStart time.Time
-	'json:"outage_start"'
-	LastAction string
-	'json:"last_action"'
-	LastActionAt time.Time
-	'json:"last_action_at"'
-	LastRebootAt time.Time
-	'json:"last_reboot_at"'
+	Failures int `json:"failures"`
+	OutageStart time.Time `json:"outage_start"`
+	LastAction string `json:"last_action"`
+	LastActionAt time.Time `json:"last_action_at"`
+	LastRebootAt time.Time `json:"last_reboot_at"`
 }
 
 func defaultStatePath() string {
@@ -37,7 +32,7 @@ func loadState(path string) State {
 	}
 	if err := json.Unmarshal(data, &s); err != nil {
 		log.Printf("bad state file, restarting: %v", err)
-		return state{}
+		return State{}
 	}
 	return s
 }
