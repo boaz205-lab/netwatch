@@ -11,15 +11,14 @@ func watch(cfg Config)  {
 	defer ticker.Stop()
 	for {
 		if err := checkAny(cfg.Targets, cfg.Timeout); err == nil{
-			if failues > 0 {
+			if failures > 0 {
 				log.Printf("back online after %d faied checks", failures)
 			}
 			failures = 0
-		} 
-		else{
+		} else{
 			failures++
 			log.Printf("check failed (%d): %v", failures, err)
 		}
-		<-ticker.c
+		<-ticker.C
 	}
 }
