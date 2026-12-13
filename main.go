@@ -5,8 +5,8 @@ import (
 	"os"
 )
 
-func usage()  {
-	fmt.Println("Usage: netwatch watch|status [flags]")
+func usage() {
+	fmt.Println("usage: netwatch watch|status|recover|serve [flags]")
 	os.Exit(1)
 }
 
@@ -19,13 +19,15 @@ func main() {
 		watch(parseWatchFlags(os.Args[2:]))
 	case "status":
 		cfg := parseWatchFlags(os.Args[2:])
-		if err := checkAny(cfg.Targets, cfg.Timeout); err != nil{
+		if err := checkAny(cfg.Targets, cfg.Timeout); err != nil {
 			fmt.Println("DOWN:", err)
 			os.Exit(1)
 		}
 		fmt.Println("UP")
 	case "recover":
 		manualRecover(os.Args[2:])
+	case "serve":
+		runServe(os.Args[2:])
 	default:
 		usage()
 	}
