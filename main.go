@@ -1,6 +1,30 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+)
+
+func usage()  {
+	fmt.Println("Usage: netwatch watch|status [flags]")
+	os.Exit(1)
+}
+
 func main() {
-	fmt.Println("NetWatch starting...")
+	if len(os.Args) < 2 {
+		usage()
+	}
+	switch os.Args[1] {
+	case "watch":
+		watch(parseWatchFlags(os.Args[2:]))
+	case "status":
+		cfg := parseWatchFlags(os.Args[2:])
+		if err := checkAny(cfg.Targets, cfg.Timeout); err != nil{
+			fmt.Println("DOWN:", err)
+			os.Exit(1)
+		}
+		fmt.Println("UP")
+	default:
+		usage()
+	}
 }
