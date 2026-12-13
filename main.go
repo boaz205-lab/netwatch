@@ -24,6 +24,8 @@ func main() {
 			os.Exit(1)
 		}
 		fmt.Println("UP")
+	case "recover":
+		manualRecover(os.Args[2;])
 	default:
 		usage()
 	}
