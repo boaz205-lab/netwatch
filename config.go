@@ -10,7 +10,7 @@ type Config struct {
 	Targets []string
 	Interval time.Duration
 	Timeout time.Duration
-	StatePath []string
+	StatePath string
 }
 
 func parseWatchFlags(args []string) Config {
@@ -24,6 +24,6 @@ func parseWatchFlags(args []string) Config {
 		Targets: strings.Split(*targets, ","),
 		Interval: *interval,
 		Timeout: *timeout,
-		statePath: *state,
+		StatePath: *state,
 	}
 }
