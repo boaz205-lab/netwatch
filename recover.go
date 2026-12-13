@@ -38,4 +38,4 @@ func manualRecover(args []string) {
 		log.Fatalf("recover %s has failed: %v", args[0], err)
 	}
 	log.Println("done")
-}
+}// test recovery manually
