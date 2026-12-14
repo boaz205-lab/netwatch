@@ -4,8 +4,6 @@
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white)
-![Dependencies](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen?style=for-the-badge)
-![Status](https://img.shields.io/badge/status-work%20in%20progress-orange?style=for-the-badge)
 
 A network watchdog and heartbeat for machines you can't walk up to.
 
@@ -175,33 +173,6 @@ Windows: a Task Scheduler task that runs at startup as SYSTEM. macOS: a launchd 
 - Always set `-token` on both sides. Over plain HTTP the token travels in clear text, so put the server behind HTTPS (a reverse proxy) or reach it over a private network such as Tailscale.
 - Keep the token out of version control.
 - Leave `-allow-reboot` off until you have tested the rest of the ladder.
-
-## Project layout
-
-```
-netwatch/
-├── main.go             # CLI entry point: watch | status | recover | serve
-├── config.go           # flags and Config struct
-├── check.go            # TCP connectivity checks
-├── watch.go            # check loop and escalation ladder
-├── state.go            # persisted failure counter and timestamps
-├── heartbeat.go        # heartbeat sender and payload type
-├── server.go           # heartbeat receiver (/beat, /status)
-├── recover.go          # shared helpers and manual `recover` command
-├── recover_linux.go
-├── recover_windows.go
-├── recover_darwin.go
-├── recover_other.go    # stubs for unsupported OSes
-└── build.sh            # cross-compile script
-```
-
-## Roadmap
-
-- [ ] Check the default gateway before escalating, so ISP outages don't trigger pointless wifi resets
-- [ ] Report outage duration to the server after recovery
-- [ ] Alerts (ntfy or Telegram) when a host goes `down`
-- [ ] Table-driven tests for the ladder logic
-- [ ] Config file support and structured logging
 
 ## License
 
