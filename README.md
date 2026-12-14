@@ -58,7 +58,7 @@ When a remote machine loses its network, you can't reach it to fix it, and a mac
 Requires Go (see `go.mod` for the minimum version).
 
 ```bash
-git clone <your-repo-url> netwatch
+git clone  https://github.com/boaz205-lab/netwatch.git
 cd netwatch
 go build
 ```
